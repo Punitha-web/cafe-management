@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D CAFE PRO - Final Fix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap");
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fdfcf0;
+        color: #3e2723;
+        overflow: hidden;
+      }
+      .classic-title {
+        font-family: "Playfair Display", serif;
+      }
+      .sidebar {
+        background-color: #3e2723;
+        color: #fdfcf0;
+      }
+      .nav-link {
+        transition: 0.3s;
+        border-radius: 12px;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .nav-link:hover,
+      .active-nav {
+        background-color: #d4af37;
+        color: #3e2723;
+        font-weight: 600;
+        transform: translateX(5px);
+      }
+      .page-content {
+        display: none;
+        height: 100vh;
+        overflow-y: auto;
+        padding-bottom: 120px;
+        animation: fadeIn 0.4s ease;
+      }
+      .active-page {
+        display: block !important;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .cart-panel {
+        background: #fff;
+        border-left: 2px solid #e0c9a6;
+        height: 100vh;
+        width: 340px;
+        position: fixed;
+        right: 0;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+      }
+      .classic-card {
+        background: white;
+        border: 1px solid #e0c9a6;
+        box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+      .classic-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flex h-screen">
+      <aside class="sidebar w-64 p-5 flex flex-col shadow-2xl">
+        <div class="mb-8 text-center border-b border-stone-700 pb-6">
+          <div class="text-4xl text-amber-500 mb-2">
+            <i class="fas fa-mug-hot"></i>
+          </div>
+          <h1 class="classic-title text-2xl font-bold italic tracking-tight">
+            3D CAFE <span class="text-amber-500">Pro</span>
+          </h1>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto pr-2">
+          <p
+            class="text-[10px] text-amber-600 font-bold mb-3 uppercase tracking-widest"
+          >
+            Main
+          </p>
+          <div onclick="showPage('home', this)" class="nav-link active-nav">
+            <i class="fas fa-th-large"></i> Home
+          </div>
+          <div onclick="showPage('order', this)" class="nav-link">
+            <i class="fas fa-shopping-basket"></i> Place Order
+          </div>
+          <div onclick="showPage('bills', this)" class="nav-link">
+            <i class="fas fa-receipt"></i> View Bills
+          </div>
+
+          <p
+            class="text-[10px] text-amber-600 font-bold mt-6 mb-3 uppercase tracking-widest"
+          >
+            Inventory
+          </p>
+          <div onclick="showPage('inventory', this)" class="nav-link">
+            <i class="fas fa-boxes"></i> Manage Items
+          </div>
+          <div onclick="showPage('category', this)" class="nav-link">
+            <i class="fas fa-tags"></i> Categories
+          </div>
+
+          <p
+            class="text-[10px] text-amber-600 font-bold mt-6 mb-3 uppercase tracking-widest"
+          >
+            Security
+          </p>
+          <div onclick="showPage('verify', this)" class="nav-link">
+            <i class="fas fa-user-shield"></i> Verify Users
+          </div>
+          <div onclick="showPage('settings', this)" class="nav-link">
+            <i class="fas fa-cog"></i> Settings
+          </div>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-10 mr-[340px]">
+        <section id="home" class="page-content active-page">
+          <h2 class="classic-title text-4xl mb-8">Welcome Back</h2>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="classic-card p-8 border-l-8 border-amber-600">
+              <p class="text-xs font-bold text-stone-400 uppercase">
+                Sales Today
+              </p>
+              <h3 class="text-3xl font-bold mt-2 text-stone-800">₹12,450</h3>
+            </div>
+          </div>
+        </section>
+
+        <section id="order" class="page-content">
+          <h2 class="classic-title text-4xl mb-8 italic text-amber-900">
+            Premium Menu
+          </h2>
+          <div id="menuGrid" class="grid grid-cols-3 gap-8"></div>
+        </section>
+
+        <section id="inventory" class="page-content">
+          <h2 class="classic-title text-3xl mb-8">Stock Control</h2>
+          <div id="inventoryList" class="space-y-4"></div>
+        </section>
+
+        <section id="bills" class="page-content">
+          <h2 class="classic-title text-3xl">Recent Invoices</h2>
+        </section>
+        <section id="category" class="page-content">
+          <h2 class="classic-title text-3xl">Manage Categories</h2>
+        </section>
+        <section id="verify" class="page-content">
+          <h2 class="classic-title text-3xl">User Approval</h2>
+        </section>
+        <section id="settings" class="page-content">
+          <h2 class="classic-title text-3xl">System Settings</h2>
+        </section>
+      </main>
+
+      <aside class="cart-panel p-8 shadow-2xl">
+        <h3
+          class="classic-title text-2xl border-b pb-6 mb-6 font-bold text-amber-950"
+        >
+          Current Order
+        </h3>
+        <div id="cartItems" class="flex-1 overflow-y-auto space-y-4">
+          <p class="text-stone-400 text-sm italic text-center mt-20">
+            Your cart is empty
+          </p>
+        </div>
+        <div class="border-t border-stone-100 pt-6 mt-6">
+          <div class="flex justify-between font-bold text-xl mb-6">
+            <span class="text-stone-500">Total</span>
+            <span id="cartTotal" class="text-amber-900">₹0</span>
+          </div>
+          <button
+            onclick="generateBill()"
+            class="w-full bg-[#3E2723] text-white py-4 rounded-2xl font-bold hover:bg-amber-600 transition-all duration-300 shadow-xl uppercase text-xs tracking-widest"
+          >
+            Generate Bill
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      let cart = [];
+
+      // 🌟 FIXED PERMANENT FOOD IMAGES (Using direct Unsplash IDs)
+      const allProducts = [
+        {
+          id: 1,
+          name: "Espresso Shot",
+          price: 120,
+          img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=400&q=80",
+        },
+        {
+          id: 2,
+          name: "Caramel Latte",
+          price: 180,
+          img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80",
+        },
+        {
+          id: 3,
+          name: "Cappuccino",
+          price: 160,
+          img: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=400&q=80",
+        },
+        {
+          id: 4,
+          name: "Iced Mocha",
+          price: 190,
+          img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=400&q=80",
+        },
+        {
+          id: 5,
+          name: "Choco Brownie",
+          price: 150,
+          img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&q=80",
+        },
+        {
+          id: 6,
+          name: "Club Sandwich",
+          price: 220,
+          img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80",
+        },
+        {
+          id: 7,
+          name: "Cheese Burger",
+          price: 250,
+          img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80",
+        },
+        {
+          id: 8,
+          name: "French Fries",
+          price: 120,
+          img: "https://images.unsplash.com/photo-1630384066252-19e1ad955494?auto=format&fit=crop&w=400&q=80",
+        },
+        {
+          id: 9,
+          name: "Veg Pizza",
+          price: 350,
+          img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80",
+        },
+      ];
+
+      function showPage(pageId, element) {
+        document
+          .querySelectorAll(".page-content")
+          .forEach((p) => p.classList.remove("active-page"));
+        const target = document.getElementById(pageId);
+        if (target) target.classList.add("active-page");
+
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((link) => link.classList.remove("active-nav"));
+        element.classList.add("active-nav");
+      }
+
+      function renderMenu() {
+        document.getElementById("menuGrid").innerHTML = allProducts
+          .map(
+            (i) => `
+                <div class="classic-card">
+                    <img src="${i.img}" class="w-full h-40 object-cover">
+                    <div class="p-5 text-center">
+                        <h4 class="font-bold text-sm mb-1 text-stone-800">${i.name}</h4>
+                        <p class="text-amber-700 font-bold mb-4">₹${i.price}</p>
+                        <button onclick="addToCart(${i.id})" class="bg-[#3E2723] text-white w-full py-2 rounded-lg text-[10px] font-bold uppercase hover:bg-amber-600 transition">Add To Cart</button>
+                    </div>
+                </div>`,
+          )
+          .join("");
+      }
+
+      function addToCart(id) {
+        const product = allProducts.find((p) => p.id === id);
+        const inCart = cart.find((item) => item.id === id);
+        if (inCart) inCart.qty++;
+        else cart.push({ ...product, qty: 1 });
+        updateCartUI();
+      }
+
+      function removeFromCart(id) {
+        cart = cart.filter((item) => item.id !== id);
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        const container = document.getElementById("cartItems");
+        const totalEl = document.getElementById("cartTotal");
+        if (cart.length === 0) {
+          container.innerHTML = `<p class="text-stone-400 text-sm italic text-center mt-20">Your cart is empty</p>`;
+          totalEl.innerText = `₹0`;
+          return;
+        }
+        let total = 0;
+        container.innerHTML = cart
+          .map((item) => {
+            total += item.price * item.qty;
+            return `
+                <div class="flex justify-between items-center bg-stone-50 p-4 rounded-2xl border border-stone-100 shadow-sm">
+                    <div>
+                        <p class="font-bold text-stone-800 text-xs">${item.name}</p>
+                        <p class="text-[10px] text-stone-500">₹${item.price} x ${item.qty}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="font-bold text-amber-800 text-sm">₹${item.price * item.qty}</span>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-400 hover:text-red-600"><i class="fas fa-minus-circle"></i></button>
+                    </div>
+                </div>`;
+          })
+          .join("");
+        totalEl.innerText = `₹${total}`;
+      }
+
+      function generateBill() {
+        if (cart.length === 0) return alert("Please add items to cart!");
+
+        // 1. Total amount-ah calculate panroam
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+        // 2. Server-ku data-va anupuroam (Fetch logic)
+        fetch("http://localhost:3000/api/place-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ total: total }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            // Server success-ah save pannitta dhaan indha alert varanum
+            alert("✅ Bill Generated & Saved in Database!");
+            cart = [];
+            updateCartUI();
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            alert("❌ Server connect aagala boss!");
+          });
+      }
+      function renderInventory() {
+        document.getElementById("inventoryList").innerHTML = allProducts
+          .map(
+            (i) => `
+                <div class="classic-card p-4 flex justify-between items-center">
+                    <div class="flex items-center gap-5">
+                        <img src="${i.img}" class="w-14 h-14 rounded-xl object-cover">
+                        <div>
+                            <p class="font-bold text-stone-800">${i.name}</p>
+                            <p class="text-xs text-stone-500">Base Price: ₹${i.price}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="bg-blue-50 text-blue-600 p-3 rounded-xl hover:bg-blue-100"><i class="fas fa-edit"></i></button>
+                        <button class="bg-red-50 text-red-600 p-3 rounded-xl hover:bg-red-100"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>`,
+          )
+          .join("");
+      }
+
+      window.onload = () => {
+        renderMenu();
+        renderInventory();
+      };
+    </script>
+  </body>
+</html>
